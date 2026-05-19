@@ -1,0 +1,48 @@
+WARNING[XFORMERS]: xFormers can't load C++/CUDA extensions. xFormers was built for:
+    PyTorch 2.10.0+cu128 with CUDA 1208 (you have 2.12.0+cu130)
+    Python  3.10.19 (you have 3.12.13)
+  Please reinstall xformers (see https://github.com/facebookresearch/xformers#installing-xformers)
+  Memory-efficient attention, SwiGLU, sparse and more won't be available.
+  Set XFORMERS_MORE_DETAILS=1 for more details
+Starting Depth Surge 3D processing...
+Input: input_video.mp4
+Output: ./output (batch subdirectory will be created)
+Model: Video-Depth-Anything (V2)
+Format: side_by_side
+Resolution: auto
+Loaded Video-Depth-Anything (vitl) on cuda
+Settings saved to: output/input_video_20260519_122324/input_video_1779193429-settings.json
+
+[38;2;57;255;20m===[0m Depth Surge 3D Video Processing [38;2;57;255;20m===[0m
+Input: input_video.mp4
+Output: output/input_video_20260519_122324
+Using Video-Depth-Anything for temporal consistency
+
+  CUDA frame extraction failed, falling back to CPU
+[38;2;57;255;20m  -> [0mStep 1: Extracted 301 frames
+[38;2;0;217;255m  -> [0mExtracted frames: output/input_video_20260519_122324/00_original_frames
+
+Step 2/7: Generating depth maps (temporal consistency enabled)...
+  Using memory-efficient chunked processing...
+  Frame resolution: 1080x1920 (2.1MP)
+  GPU VRAM: 3.6GB available / 6.0GB total
+  Auto depth resolution: 1080px
+  Smart VRAM sizing: 4 frames/chunk (model: v2/base)
+  Processing in chunks of 4 frames (input_size=1080)...
+  GPU memory freed: 3.57 GB available
+Error processing chunk 0-4: Video depth estimation failed: No operator found for `memory_efficient_attention_forward` with inputs:
+     query       : shape=(32, 6085, 16, 64) (torch.float16)
+     key         : shape=(32, 6085, 16, 64) (torch.float16)
+     value       : shape=(32, 6085, 16, 64) (torch.float16)
+     attn_bias   : <class 'NoneType'>
+     p           : 0.0
+`fa3F@0.0.0` is not supported because:
+    xFormers wasn't build with CUDA support
+    requires device with capability >= (8, 0) but your GPU has capability (7, 5) (too old)
+    operator wasn't built - see `python -m xformers.info` for more info
+`fa2F@2.5.7-pt` is not supported because:
+    xFormers wasn't build with CUDA support
+    requires device with capability >= (8, 0) but your GPU has capability (7, 5) (too old)
+`cutlassF-pt` is not supported because:
+    xFormers wasn't build with CUDA support
+Processing failed. Check error messages above.

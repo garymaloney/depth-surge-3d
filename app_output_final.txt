@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/app/depth_surge_3d.py", line 15, in <module>
+    from depth_surge_3d.rendering import create_stereo_projector  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/depth_surge_3d/rendering/__init__.py", line 6, in <module>
+    from .stereo_projector import StereoProjector, create_stereo_projector
+  File "/app/src/depth_surge_3d/rendering/stereo_projector.py", line 24, in <module>
+    from ..io.operations import (
+  File "/app/src/depth_surge_3d/io/__init__.py", line 10, in <module>
+    from .operations import (
+  File "/app/src/depth_surge_3d/io/operations.py", line 649
+    f"Found {progress_info["frames_processed"]} processed frames - can resume from where left off"
+                            ^^^^^^^^^^^^^^^^
+SyntaxError: f-string: unmatched '['

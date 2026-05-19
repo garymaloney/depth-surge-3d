@@ -363,6 +363,7 @@ def verify_ffmpeg_installation() -> bool:
     Side Effects:
         Executes ffmpeg subprocess
     """
+    print("DEBUG: Current PATH for ffmpeg check: " + os.environ.get("PATH", "PATH_NOT_SET"))
     try:
         result = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True, timeout=10)
         return result.returncode == 0
@@ -466,7 +467,7 @@ def save_processing_settings(
             with open(settings_file, "w", encoding="utf-8") as f:
                 json.dump(fallback_data, f, indent=2)
         except Exception:
-            pass  # If we can't even save the fallback, continue without it
+            pass  # If we can\\\'t even save the fallback, continue without it
 
         return settings_file
 
@@ -508,7 +509,7 @@ def update_processing_status(
 
     Args:
         settings_file: Path to settings file
-        status: New status ('in_progress', 'completed', 'failed', 'paused')
+        status: New status (\\\\\"in_progress\\\\\", \\\\\"completed\\\\\", \\\\\"failed\\\\\", \\\\\"paused\\\\\")
         additional_info: Additional metadata to add
 
     Returns:
@@ -645,7 +646,7 @@ def can_resume_processing(output_dir: Path) -> dict[str, Any]:
 
             if progress_info["frames_processed"] > 0:
                 result["recommendations"].append(
-                    f"Found {progress_info['frames_processed']} processed frames - can resume from where left off"
+                    f'Found {progress_info["frames_processed"]} processed frames - can resume from where left off'
                 )
             else:
                 result["recommendations"].append(
